@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>SMJGAMERZ Geometry Studio</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#192740;--text:#edf4ff;--muted:#9eb0ca;--accent:#67e8c2;--line:#2b3b55}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#0b1220,#101c31);color:var(--text);font:15px system-ui,sans-serif}
+header{padding:22px 18px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b1220ed;z-index:5}
+.wrap{max-width:1050px;margin:auto}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#67e8c2,#4ea6ff);display:grid;place-items:center;color:#081421;font-weight:900;font-size:20px}
+h1{font-size:20px;margin:0}
+header p{margin:3px 0 0;color:var(--muted);font-size:12px;letter-spacing:1.5px}
+nav{display:flex;gap:8px;overflow:auto;padding:14px 0 0}
+nav button,.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 14px;border-radius:12px;white-space:nowrap;font-weight:650;cursor:pointer}
+nav button.active{background:var(--accent);color:#071923}
+main{padding:20px 16px 50px}
+.hero{padding:20px;border:1px solid var(--line);border-radius:20px;background:radial-gradient(circle at 90% 10%,#23445b 0,transparent 38%),var(--panel);margin-bottom:16px}
+.hero h2{font-size:25px;margin:0 0 7px}
+.hero p,.muted{color:var(--muted);line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;min-width:0}
+.card h3{margin:0 0 12px;font-size:17px}
+.tile{cursor:pointer;text-align:left;min-height:116px}
+.tile .ico{font-size:25px;margin-bottom:9px}
+.tile strong{display:block}
+.tile small{display:block;color:var(--muted);margin-top:4px;line-height:1.35}
+label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}
+input,select{width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);background:#0b1526;color:var(--text);font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.primary{background:var(--accent);color:#071923;border:0;padding:12px 16px;border-radius:11px;font-weight:800;cursor:pointer;margin-top:14px}
+.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:10px 13px;border-radius:10px;cursor:pointer}
+.result{margin-top:14px;padding:14px;border:1px solid #2d6d65;background:#102d30;border-radius:12px;line-height:1.6}
+.hidden{display:none!important}
+canvas{width:100%;height:330px;background:#f7fbff;border-radius:13px;display:block;touch-action:pan-y}
+.tools{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.tools button{padding:9px 11px}
+.formula{font-family:monospace;background:#0b1526;border:1px solid var(--line);padding:10px;border-radius:10px;margin:7px 0;color:#b9f7e5}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:28px}.hero h2{font-size:32px}}
+@media(max-width:420px){.row{grid-template-columns:1fr}.grid{gap:9px}.card{padding:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><div class="logo">S</div><div><h1>SMJGAMERZ</h1><p>GEOMETRY STUDIO</p></div></div>
+<nav id="nav">
+<button class="active" data-page="home">Home</button>
+<button data-page="solver">Calculator</button>
+<button data-page="draw">Geometry Board</button>
+<button data-page="formula">Formulas</button>
+<button data-page="theorems">Theorems</button>
+</nav>
+</div></header>
+<main class="wrap">
+<section id="home" class="page">
+<div class="hero"><h2>Explore Geometry. Step by Step.</h2><p>A simple maths workspace by SMJGAMERZ. Calculate, explore shapes, practise constructions and revise important formulas.</p></div>
+<div class="grid">
+<button class="card tile" data-go="solver"><div class="ico">🧮</div><strong>Shape Calculator</strong><small>Find area, perimeter and circumference.</small></button>
+<button class="card tile" data-go="draw"><div class="ico">📐</div><strong>Geometry Board</strong><small>Draw lines, circles, triangles and rectangles.</small></button>
+<button class="card tile" data-go="formula"><div class="ico">📘</div><strong>Formula Library</strong><small>Quick revision of common formulas.</small></button>
+<button class="card tile" data-go="theorems"><div class="ico">📖</div><strong>Theorems</strong><small>Read key geometry results in easy words.</small></button>
+<div class="card"><h3>Study tip</h3><p class="muted">Write the given values first, choose the correct formula, substitute carefully, then include the unit in your final answer.</p></div>
+<div class="card"><h3>Made by</h3><p style="font-size:22px;font-weight:850;color:var(--accent);margin:0">SMJGAMERZ</p><p class="muted">Learn • Practise • Improve</p></div>
+</div>
+</section>
+<section id="solver" class="page hidden">
+<div class="card"><h2>Shape Calculator</h2><p class="muted">Choose a shape and enter its measurements.</p>
+<label>Shape</label>
+<select id="shape"><option value="rect">Rectangle</option><option value="square">Square</option><option value="tri">Triangle (base and height)</option><option value="circle">Circle</option></select>
+<div id="fields" class="row"></div>
+<button class="primary" id="calc">Calculate</button>
+<div id="calcResult" class="result">Your answer will appear here.</div>
+</div>
+<div class="card" style="margin-top:12px"><h3>Remember</h3>
+<div class="formula">Rectangle: Area = length × breadth</div>
+<div class="formula">Square: Area = side²</div>
+<div class="formula">Triangle: Area = ½ × base × height</div>
+<div class="formula">Circle: Area = πr²; Circumference = 2πr</div>
+</div>
+</section>
+<section id="draw" class="page hidden">
+<div class="card"><h2>Geometry Board</h2><p class="muted">Choose a tool, then tap or drag on the board. This is a practice sketchpad, not a precision construction instrument.</p>
+<div class="tools">
+<button class="secondary" data-tool="free">✏️ Free draw</button>
+<button class="secondary" data-tool="line">／ Line</button>
+<button class="secondary" data-tool="circle">◯ Circle</button>
+<button class="secondary" data-tool="rect">▭ Rectangle</button>
+<button class="secondary" data-tool="tri">△ Triangle</button>
+<button class="secondary" id="undo">Undo</button>
+<button class="secondary" id="clear">Clear</button>
+</div>
+<canvas id="board" width="900" height="520"></canvas>
+<p class="muted">Tip: drag from the starting point to the ending point.</p>
+</div>
+</section>
+<section id="formula" class="page hidden">
+<div class="card"><h2>Formula Library</h2><p class="muted">Useful formulas for school geometry.</p>
+<h3>2D shapes</h3>
+<div class="formula">Square: A = a² · P = 4a</div>
+<div class="formula">Rectangle: A = l × b · P = 2(l + b)</div>
+<div class="formula">Triangle: A = ½ × b × h</div>
+<div class="formula">Equilateral triangle: A = (√3/4)a²</div>
+<div class="formula">Circle: A = πr² · C = 2πr</div>
+<h3>Right triangle</h3><div class="formula">Pythagoras: hypotenuse² = base² + perpendicular²</div>
+<h3>3D shapes</h3>
+<div class="formula">Cube: Volume = a³</div>
+<div class="formula">Cuboid: Volume = l × b × h</div>
+<div class="formula">Cylinder: Volume = πr²h</div>
+<p class="muted">A = area, P = perimeter, C = circumference, r = radius, h = height.</p>
+</div>
+</section>
+<section id="theorems" class="page hidden">
+<div class="card"><h2>Important Theorems</h2>
+<h3>1. Pythagoras theorem</h3><p class="muted">In a right-angled triangle, the square of the hypotenuse is equal to the sum of the squares of the other two sides.</p><div class="formula">c² = a² + b²</div>
+<h3>2. Basic proportionality theorem</h3><p class="muted">A line drawn parallel to one side of a triangle divides the other two sides in the same ratio.</p>
+<h3>3. Tangent-radius theorem</h3><p class="muted">The tangent at any point of a circle is perpendicular to the radius through the point of contact.</p>
+<h3>4. Angle in a semicircle</h3><p class="muted">The angle in a semicircle is a right angle.</p>
+<h3>5. Similar triangles</h3><p class="muted">If two triangles are similar, their corresponding angles are equal and corresponding sides are proportional.</p>
+<p class="muted">Check the exact wording and theorem names in your own textbook for exam answers.</p>
+</div>
+</section>
+</main>
+<footer>SMJGAMERZ · Geometry Studio · Learning tool</footer>
+<script>
+const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelectorAll('nav button')];
+function show(id){pages.forEach(p=>p.classList.toggle('hidden',p.id!==id));nav.forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+nav.forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+const shape=document.getElementById('shape'),fields=document.getElementById('fields'),out=document.getElementById('calcResult');
+function makeFields(){let s=shape.value;let labels=s==='rect'?['Length','Breadth']:s==='square'?['Side']:s==='tri'?['Base','Height']:['Radius'];fields.innerHTML=labels.map((x,i)=>`<div><label>${x}</label><input type="number" min="0" step="any" id="v${i}" placeholder="Enter ${x.toLowerCase()}"></div>`).join('');out.textContent='Your answer will appear here.'}
+shape.addEventListener('change',makeFields);makeFields();
+document.getElementById('calc').addEventListener('click',()=>{let s=shape.value,n=[...fields.querySelectorAll('input')].map(x=>Number(x.value));if(n.some(x=>!Number.isFinite(x)||x<=0)){out.textContent='Please enter a number greater than zero for every measurement.';return}let a,b;if(s==='rect'){a=n[0]*n[1];b=2*(n[0]+n[1]);out.innerHTML=`Area = <b>${a}</b> square units<br>Perimeter = <b>${b}</b> units`}else if(s==='square'){a=n[0]**2;b=4*n[0];out.innerHTML=`Area = <b>${a}</b> square units<br>Perimeter = <b>${b}</b> units`}else if(s==='tri'){a=.5*n[0]*n[1];out.innerHTML=`Area = <b>${a}</b> square units`}else{a=Math.PI*n[0]**2;b=2*Math.PI*n[0];out.innerHTML=`Area = <b>${a.toFixed(2)}</b> square units<br>Circumference = <b>${b.toFixed(2)}</b> units`}});
+const canvas=document.getElementById('board'),ctx=canvas.getContext('2d');let tool='free',drawing=false,preview=null,history=[];
+function grid(){ctx.fillStyle='#f7fbff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.strokeStyle='#e3edf7';ctx.lineWidth=1;for(let x=25;x<canvas.width;x+=25){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,canvas.height);ctx.stroke()}for(let y=25;y<canvas.height;y+=25){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(canvas.width,y);ctx.stroke()}}
+function redraw(){grid();history.forEach(drawShape);if(preview)drawShape(preview)}
+function drawShape(d){ctx.strokeStyle='#173b67';ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();if(d.tool==='free'){ctx.moveTo(d.points[0].x,d.points[0].y);d.points.forEach(p=>ctx.lineTo(p.x,p.y));ctx.stroke();return}if(d.tool==='line'){ctx.moveTo(d.x1,d.y1);ctx.lineTo(d.x2,d.y2)}if(d.tool==='circle'){let r=Math.hypot(d.x2-d.x1,d.y2-d.y1);ctx.arc(d.x1,d.y1,r,0,Math.PI*2)}if(d.tool==='rect'){ctx.rect(d.x1,d.y1,d.x2-d.x1,d.y2-d.y1)}if(d.tool==='tri'){ctx.moveTo(d.x1,d.y2);ctx.lineTo((d.x1+d.x2)/2,d.y1);ctx.lineTo(d.x2,d.y2);ctx.closePath()}ctx.stroke()}
+function pos(e){let r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
+canvas.addEventListener('pointerdown',e=>{drawing=true;let p=pos(e);preview=tool==='free'?{tool,points:[p]}:{tool,x1:p.x,y1:p.y,x2:p.x,y2:p.y};canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!drawing)return;let p=pos(e);if(tool==='free')preview.points.push(p);else{preview.x2=p.x;preview.y2=p.y}redraw()});
+canvas.addEventListener('pointerup',()=>{if(!drawing)return;drawing=false;if(preview)history.push(preview);preview=null;redraw()});
+document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>{tool=b.dataset.tool;document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x===b))}));
+document.getElementById('clear').onclick=()=>{history=[];preview=null;redraw()};
+document.getElementById('undo').onclick=()=>{history.pop();redraw()};
+redraw();
+</script>
+</body>
+</html>
